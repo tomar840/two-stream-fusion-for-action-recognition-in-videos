@@ -50,6 +50,12 @@ class UCF101_splitter():
     def make_dict(self,dic):
         dic2 = {}
         for video in dic:
+            # the split files spell this class differently from the frame folders
+            name, group = video.split('_',1)
+            if name == 'HandStandPushups':
+                videoname = 'HandstandPushups_' + group
+            else:
+                videoname = video
             dic2[videoname] = dic[video]
         return dic2
 
