@@ -1,4 +1,7 @@
 # two-stream-fusion-for-action-recognition-in-videos
+
+> **Status:** research code from 2018, written during my master's at IIT Delhi for Python 2.7 and an early PyTorch (0.3 or 0.4). It is kept for reference and is not maintained. It trains the networks but has no script for running them on your own videos. Use split `02`, which the code is set to: it matches UCF101's official split 1. The `01` and `03` training lists here are incomplete.
+
 We have implemented convolutional two stream network for action recognition for two cases - 
   * Two stream average fusion at softmax layer.
   * Two stream fusion at convolutional layer.
@@ -73,4 +76,5 @@ Average fusion | 62.13% |
 *  [[1] Two-stream convolutional networks for action recognition in videos](http://papers.nips.cc/paper/5353-two-stream-convolutional)
 *  [[2] Convolutional Two-Stream Network Fusion for Video Action Recognition](https://arxiv.org/pdf/1604.06573.pdf)
 
-
+## 7. Credits
+The data loading code in `dataloader/` is adapted from [jeffreyyihuang/two-stream-action-recognition](https://github.com/jeffreyyihuang/two-stream-action-recognition) by Yi Huang (MIT licence). See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES). Thanks to Suraj Pai for the torchvision import fix.

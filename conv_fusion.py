@@ -15,7 +15,7 @@ import torch.backends.cudnn as cudnn
 from torch.autograd import Variable
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 import numpy as np
-import torchvision
+from torchvision import *
 import dataloader
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
@@ -186,9 +186,9 @@ def train_model(model, criterion, optimizer,scheduler, num_epochs):
             print('Loss: {:.4f} '.format(
                 epoch_loss))
          
-       del(spat_data)
-       del(temp_data)
-       del(labels)
+        del(spat_data)
+        del(temp_data)
+        del(labels)
 
     time_elapsed = time.time() - since
     print('Training completed in {:.0f}m {:.0f}s'.format(
@@ -246,8 +246,8 @@ Defining a model model which will do convolution fusion of both stream and 3D po
 class Net(nn.Module):
     def __init__(self):
         super(Net, self).__init__()
-        self.spat_feature = spat_model #feature_size =   Nx512x7x7
-        self.temp_feature = temp_model #feature_size = Nx512x7x7
+        self.spat_feature = spat_model.features #feature_size =   Nx512x7x7
+        self.temp_feature = temp_model.features #feature_size = Nx512x7x7
         self.layer1       = nn.Sequential(nn.Conv3d(1024, 512, 1, stride=1, padding=1, dilation=1,bias=True),
                                    nn.ReLU(),nn.MaxPool3d(kernel_size=2,stride=2))
         self.fc           = nn.Sequential(nn.Linear(8192,2048), nn.ReLU(), nn.Dropout(p=0.85),
